@@ -34,11 +34,11 @@ jobs:
         uses: easingthemes/ssh-deploy@main
         env:
           # La clé privée générée précédemment (à mettre dans GitHub Secrets)
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_PRIVATE_KEY }}
           # L'adresse IP de ton VPS (ex: 15.188.8.80)
-          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_HOST: ${{ secrets.VPS_IP }}
           # Ton utilisateur (ex: ssh-user)
-          REMOTE_USER: ${{ secrets.SSH_USER }}
+          REMOTE_USER: ${{ secrets.VPS_USER }}
           # Dossier source généré par le build (souvent 'dist' avec Vite ou 'build' avec CRA)
           SOURCE: "dist/" 
           # Dossier de destination sur ton VPS
