@@ -1,0 +1,47 @@
+name: Deploy React App to VPS
+
+# Déclencheur : Le pipeline s'exécute à chaque push sur la branche main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-with: ubuntu-latest
+
+    steps:
+      # 1. Récupération du code source depuis le dépôt
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Installation de Node.js (indispensable pour React)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Utilise la version LTS actuelle
+          cache: 'npm'
+
+      # 3. Installation des dépendances et compilation
+      # Cette étape génère le dossier 'dist' (ou 'build')
+      - name: Install and Build
+        run: |
+          npm install
+          npm run build
+
+      # 4. Déploiement vers le VPS via RSYNC (plus rapide et sûr que SCP)
+      - name: Deploy to VPS
+        uses: easingthemes/ssh-deploy@main
+        env:
+          # La clé privée générée précédemment (à mettre dans GitHub Secrets)
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          # L'adresse IP de ton VPS (ex: 15.188.8.80)
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          # Ton utilisateur (ex: ssh-user)
+          REMOTE_USER: ${{ secrets.SSH_USER }}
+          # Dossier source généré par le build (souvent 'dist' avec Vite ou 'build' avec CRA)
+          SOURCE: "dist/" 
+          # Dossier de destination sur ton VPS
+          TARGET: "/var/www/mon-projet-react"
+          # Argument pour nettoyer le dossier de destination avant l'envoi
+          ARGS: "-rlgoDzvc -i --delete"
