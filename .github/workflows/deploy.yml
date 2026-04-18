@@ -42,6 +42,6 @@ jobs:
           # Dossier source généré par le build (souvent 'dist' avec Vite ou 'build' avec CRA)
           SOURCE: "dist/" 
           # Dossier de destination sur ton VPS
-          TARGET: "/var/www/mon-projet-react"
+          TARGET: "/var/www/iuget.site/html"
           # Argument pour nettoyer le dossier de destination avant l'envoi
           ARGS: "-rlgoDzvc -i --delete"
