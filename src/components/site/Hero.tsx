@@ -22,7 +22,7 @@ export const Hero = () => {
           </div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground leading-[1.05] mb-6">
-            Façonnez votre à l'<span className="text-gradient-gold">IUGET</span>
+            Façonnez votre à l'avenir<span className="text-gradient-gold">IUGET</span>
           </h1>
 
           <p className="text-lg md:text-xl text-primary-foreground/85 max-w-2xl mb-10 leading-relaxed">
